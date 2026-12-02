@@ -6,18 +6,15 @@ jflex:
 build: jflex
 	mkdir -p bin
 	javac -d bin -cp src/ src/*.java
-	jar cfe dist/part2.jar Main -C more .
-	javadoc -private src/*.java -d doc/javadoc
+	jar cfe dist/part3.jar Main -C bin .
+	# javadoc -private src/*.java -d doc/javadoc
 
-testing:
-	java -jar dist/part2.jar test/euclid.sel
+run:
+	java -jar dist/part3.jar test/Euclid.sel > output/euclid.ll
+	llvm-as output/euclid.ll -o output/euclid.bc && lli output/euclid.bc
 
-testing-wt:
-	java -jar dist/part2.jar -wt test/euclid.tex test/euclid.sel
-
-tex-to-pdf:
-	pdflatex test/euclid.tex
+clean:
+	rm bin/*.class
+	rm output/*
 
 all: build testing
-
-all-wt: build testing-wt
