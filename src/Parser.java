@@ -1,6 +1,7 @@
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.regex.PatternSyntaxException;
 
 public class Parser {
 
@@ -21,9 +22,17 @@ public class Parser {
 	private void advance() {
 		try {
         current = scanner.nextToken();
-    	} catch (IOException e) {
-        throw new RuntimeException("Scanner error: " + e.getMessage());
+    	} catch (IOException | PatternSyntaxException e) {
+        	error();
     	}
+	}
+
+	/**
+	 * Prints "ERROR" and stops the program. Called as soon as an error is found.
+	 */
+	private void error() {
+		System.out.println("ERROR");
+		System.exit(1);
 	}
 
 	private void rule(int n) {
@@ -45,11 +54,7 @@ public class Parser {
 
 	private ParseTree match(LexicalUnit expected) {
 		if (current() != expected) {
-			throw new RuntimeException(
-				"Syntax error at line " + current.getLine()
-				+ ": expected " + expected
-				+ " but got " + current()
-			);
+			error();
 		}
 		ParseTree leaf = new ParseTree(current);
 		advance();
@@ -59,7 +64,7 @@ public class Parser {
 	public ParseTree parse() {
 		ParseTree tree = parseS();
 		if (current() != LexicalUnit.EOS) {
-			throw new RuntimeException("Syntax error: unexpected token '" + current.getValue() + "'");
+			error();
 		}
 		return tree;
 	}
@@ -126,10 +131,8 @@ public class Parser {
 				children.add(match(LexicalUnit.SEMI));
 				break;
 			default:
-				throw new RuntimeException(
-					"Syntax error at line " + current.getLine()
-					+ ": unexpected token '" + current.getValue() + "'"
-				);
+				error();
+				break;
 		}
     
     	return new ParseTree(new Symbol(null, "<Instruction>"), children);
@@ -256,10 +259,8 @@ public class Parser {
 				children.add(parseFactor());
 				break;
 			default:
-				throw new RuntimeException(
-					"Syntax error at line " + current.getLine()
-					+ ": unexpected token '" + current.getValue() + "'"
-				);
+				error();
+				break;
 		}
 		
 		return new ParseTree(new Symbol(null, "<Factor>"), children);
@@ -350,10 +351,8 @@ public class Parser {
 				children.add(parseExprArith());
 				break;
 			default:
-				throw new RuntimeException(
-					"Syntax error at line " + current.getLine()
-					+ ": unexpected token '" + current.getValue() + "'"
-				);
+				error();
+				break;
 		}
 		
 		return new ParseTree(new Symbol(null, "<CondAtom>"), children);
@@ -376,10 +375,8 @@ public class Parser {
 				children.add(match(LexicalUnit.SMALLER));
 				break;
 			default:
-				throw new RuntimeException(
-					"Syntax error at line " + current.getLine()
-					+ ": expected comparison operator but got '" + current.getValue() + "'"
-				);
+				error();
+				break;
 		}
 		
 		return new ParseTree(new Symbol(null, "<Comp>"), children);
