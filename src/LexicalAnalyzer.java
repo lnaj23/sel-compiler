@@ -63,11 +63,12 @@ class LexicalAnalyzer {
     "\11\0\1\1\1\2\2\3\1\2\22\0\1\1\1\4"+
     "\1\0\1\5\1\6\1\0\1\7\1\0\1\10\1\11"+
     "\1\12\1\13\1\0\1\14\1\0\1\15\12\16\1\17"+
-    "\1\20\1\21\1\22\2\0\1\23\10\24\1\25\2\24"+
-    "\1\26\1\27\1\30\1\31\1\32\12\24\1\33\1\0"+
-    "\1\34\3\0\1\35\4\36\1\37\2\36\1\40\4\36"+
-    "\1\41\14\36\1\42\1\43\1\44\7\0\1\3\u01a2\0"+
-    "\2\3\326\0\u0100\3";
+    "\1\20\1\21\1\22\2\0\1\23\1\24\3\25\1\26"+
+    "\1\27\2\25\1\30\2\25\1\31\1\32\1\33\1\34"+
+    "\1\35\1\25\1\36\1\37\1\40\1\41\5\25\1\42"+
+    "\1\0\1\43\3\0\1\44\4\45\1\46\2\45\1\47"+
+    "\4\45\1\50\14\45\1\51\1\52\1\53\7\0\1\3"+
+    "\u01a2\0\2\3\326\0\u0100\3";
 
   private static int [] zzUnpackcmap_blocks() {
     int [] result = new int[1024];
@@ -96,12 +97,13 @@ class LexicalAnalyzer {
   private static final String ZZ_ACTION_PACKED_0 =
     "\2\0\1\1\1\2\1\3\1\1\1\2\1\1\1\4"+
     "\1\5\1\6\1\7\1\10\1\11\1\12\1\1\1\13"+
-    "\1\14\1\1\1\15\3\1\1\16\1\17\1\20\1\21"+
+    "\1\14\1\1\1\15\5\1\1\16\1\17\1\20\1\21"+
     "\1\1\1\22\2\2\1\23\1\24\1\25\1\26\1\27"+
-    "\1\30\1\31\2\0\1\32\1\33\2\0\1\34\1\35";
+    "\1\0\1\30\1\31\3\0\1\32\1\33\5\0\1\34"+
+    "\1\35\1\36\1\37";
 
   private static int [] zzUnpackAction() {
-    int [] result = new int[46];
+    int [] result = new int[55];
     int offset = 0;
     offset = zzUnpackAction(ZZ_ACTION_PACKED_0, offset, result);
     return result;
@@ -126,15 +128,16 @@ class LexicalAnalyzer {
   private static final int [] ZZ_ROWMAP = zzUnpackRowMap();
 
   private static final String ZZ_ROWMAP_PACKED_0 =
-    "\0\0\0\45\0\112\0\157\0\112\0\224\0\271\0\336"+
-    "\0\112\0\112\0\112\0\112\0\112\0\112\0\u0103\0\u0128"+
-    "\0\112\0\u014d\0\u0172\0\112\0\u0197\0\u01bc\0\u01e1\0\112"+
-    "\0\112\0\u0206\0\112\0\u022b\0\112\0\112\0\u0250\0\112"+
-    "\0\112\0\112\0\112\0\112\0\112\0\112\0\u0275\0\u029a"+
-    "\0\112\0\112\0\u02bf\0\u02e4\0\112\0\112";
+    "\0\0\0\54\0\130\0\204\0\130\0\260\0\334\0\u0108"+
+    "\0\130\0\130\0\130\0\130\0\130\0\130\0\u0134\0\u0160"+
+    "\0\130\0\u018c\0\u01b8\0\130\0\u01e4\0\u0210\0\u023c\0\u0268"+
+    "\0\u0294\0\130\0\130\0\u02c0\0\130\0\u02ec\0\130\0\130"+
+    "\0\u0318\0\130\0\130\0\130\0\130\0\130\0\u0344\0\130"+
+    "\0\130\0\u0370\0\u039c\0\u03c8\0\130\0\130\0\u03f4\0\u0420"+
+    "\0\u044c\0\u0478\0\u04a4\0\130\0\130\0\130\0\130";
 
   private static int [] zzUnpackRowMap() {
-    int [] result = new int[46];
+    int [] result = new int[55];
     int offset = 0;
     offset = zzUnpackRowMap(ZZ_ROWMAP_PACKED_0, offset, result);
     return result;
@@ -159,17 +162,19 @@ class LexicalAnalyzer {
   private static final String ZZ_TRANS_PACKED_0 =
     "\1\3\2\4\1\0\1\5\1\6\1\7\1\10\1\11"+
     "\1\12\1\13\1\14\1\15\1\16\1\17\1\20\1\21"+
-    "\1\22\1\23\1\24\1\3\1\25\1\26\1\27\3\3"+
-    "\1\30\1\31\5\32\1\33\1\34\1\35\5\36\1\37"+
-    "\37\36\46\0\2\4\47\0\1\40\37\0\2\7\1\0"+
-    "\42\7\7\0\1\41\53\0\1\17\50\0\1\42\44\0"+
-    "\1\43\44\0\1\44\52\0\1\45\6\0\1\46\36\0"+
-    "\1\47\50\0\1\50\25\0\1\32\5\0\7\32\2\0"+
-    "\5\32\46\0\1\51\6\0\1\52\70\0\1\53\53\0"+
-    "\1\54\36\0\1\55\53\0\1\56\3\0";
+    "\1\22\1\23\1\24\3\3\1\25\1\26\1\27\1\30"+
+    "\5\3\1\31\1\3\1\32\1\33\5\34\1\35\1\36"+
+    "\1\37\5\40\1\41\46\40\55\0\2\4\56\0\1\42"+
+    "\46\0\2\7\1\0\51\7\7\0\1\43\62\0\1\17"+
+    "\57\0\1\44\53\0\1\45\53\0\1\46\55\0\1\47"+
+    "\62\0\1\50\12\0\1\51\41\0\1\52\63\0\1\53"+
+    "\45\0\1\54\33\0\1\34\5\0\16\34\2\0\5\34"+
+    "\55\0\1\55\6\0\1\56\77\0\1\57\56\0\1\60"+
+    "\66\0\1\61\45\0\1\62\51\0\1\63\51\0\1\64"+
+    "\66\0\1\65\31\0\1\66\53\0\1\67\25\0";
 
   private static int [] zzUnpacktrans() {
-    int [] result = new int[777];
+    int [] result = new int[1232];
     int offset = 0;
     offset = zzUnpacktrans(ZZ_TRANS_PACKED_0, offset, result);
     return result;
@@ -213,11 +218,11 @@ class LexicalAnalyzer {
 
   private static final String ZZ_ATTRIBUTE_PACKED_0 =
     "\2\0\1\11\1\1\1\11\3\1\6\11\2\1\1\11"+
-    "\2\1\1\11\3\1\2\11\1\1\1\11\1\1\2\11"+
-    "\1\1\7\11\2\0\2\11\2\0\2\11";
+    "\2\1\1\11\5\1\2\11\1\1\1\11\1\1\2\11"+
+    "\1\1\5\11\1\0\2\11\3\0\2\11\5\0\4\11";
 
   private static int [] zzUnpackAttribute() {
-    int [] result = new int[46];
+    int [] result = new int[55];
     int offset = 0;
     offset = zzUnpackAttribute(ZZ_ATTRIBUTE_PACKED_0, offset, result);
     return result;
@@ -705,7 +710,7 @@ class LexicalAnalyzer {
             case LONGCOMMENT: {
               throw new RuntimeException("Long comment not closed on line " + yyline);
             }  // fall though
-            case 47: break;
+            case 56: break;
             default:
           {     return new Symbol(LexicalUnit.EOS, yyline, yycolumn);
  }
@@ -717,147 +722,157 @@ class LexicalAnalyzer {
             { throw new RuntimeException("Unknown symbol: " + yytext());
             }
           // fall through
-          case 30: break;
+          case 32: break;
           case 2:
             { 
             }
           // fall through
-          case 31: break;
+          case 33: break;
           case 3:
             { return new Symbol(LexicalUnit.NEGATION, yyline, yycolumn, yytext());
             }
           // fall through
-          case 32: break;
+          case 34: break;
           case 4:
             { return new Symbol(LexicalUnit.LPAREN,   yyline, yycolumn, yytext());
             }
           // fall through
-          case 33: break;
+          case 35: break;
           case 5:
             { return new Symbol(LexicalUnit.RPAREN,   yyline, yycolumn, yytext());
             }
           // fall through
-          case 34: break;
+          case 36: break;
           case 6:
             { return new Symbol(LexicalUnit.TIMES,    yyline, yycolumn, yytext());
             }
           // fall through
-          case 35: break;
+          case 37: break;
           case 7:
             { return new Symbol(LexicalUnit.PLUS,     yyline, yycolumn, yytext());
             }
           // fall through
-          case 36: break;
+          case 38: break;
           case 8:
             { return new Symbol(LexicalUnit.MINUS,    yyline, yycolumn, yytext());
             }
           // fall through
-          case 37: break;
+          case 39: break;
           case 9:
             { return new Symbol(LexicalUnit.DIVIDE,   yyline, yycolumn, yytext());
             }
           // fall through
-          case 38: break;
+          case 40: break;
           case 10:
             { return new Symbol(LexicalUnit.NUMBER,   yyline, yycolumn, yytext());
             }
           // fall through
-          case 39: break;
+          case 41: break;
           case 11:
             { return new Symbol(LexicalUnit.SEMI,     yyline, yycolumn, yytext());
             }
           // fall through
-          case 40: break;
+          case 42: break;
           case 12:
             { return new Symbol(LexicalUnit.SMALLER,  yyline, yycolumn, yytext());
             }
           // fall through
-          case 41: break;
+          case 43: break;
           case 13:
             { return new Symbol(LexicalUnit.AROBASE,  yyline, yycolumn, yytext());
             }
           // fall through
-          case 42: break;
+          case 44: break;
           case 14:
             { return new Symbol(LexicalUnit.LSQUARE, yyline , yycolumn , yytext());
             }
           // fall through
-          case 43: break;
+          case 45: break;
           case 15:
             { return new Symbol(LexicalUnit.RSQUARE, yyline , yycolumn , yytext());
             }
           // fall through
-          case 44: break;
+          case 46: break;
           case 16:
             { return new Symbol(LexicalUnit.VARNAME,  yyline, yycolumn, yytext());
             }
           // fall through
-          case 45: break;
+          case 47: break;
           case 17:
             { return new Symbol(LexicalUnit.LBRACK,   yyline, yycolumn, yytext());
             }
           // fall through
-          case 46: break;
+          case 48: break;
           case 18:
             { return new Symbol(LexicalUnit.RBRACK,   yyline, yycolumn, yytext());
             }
           // fall through
-          case 47: break;
+          case 49: break;
           case 19:
             { yybegin(LONGCOMMENT);
             }
           // fall through
-          case 48: break;
+          case 50: break;
           case 20:
             { return new Symbol(LexicalUnit.AND,      yyline, yycolumn, yytext());
             }
           // fall through
-          case 49: break;
+          case 51: break;
           case 21:
             { return new Symbol(LexicalUnit.ASSIGN,   yyline, yycolumn, yytext());
             }
           // fall through
-          case 50: break;
+          case 52: break;
           case 22:
             { return new Symbol(LexicalUnit.SMALEQ,   yyline, yycolumn, yytext());
             }
           // fall through
-          case 51: break;
+          case 53: break;
           case 23:
             { return new Symbol(LexicalUnit.EQUAL,    yyline, yycolumn, yytext());
             }
           // fall through
-          case 52: break;
+          case 54: break;
           case 24:
             { return new Symbol(LexicalUnit.IN,       yyline, yycolumn, yytext());
             }
           // fall through
-          case 53: break;
+          case 55: break;
           case 25:
             { return new Symbol(LexicalUnit.IF,       yyline, yycolumn, yytext());
             }
           // fall through
-          case 54: break;
+          case 56: break;
           case 26:
             { return new Symbol(LexicalUnit.OR,       yyline, yycolumn, yytext());
             }
           // fall through
-          case 55: break;
+          case 57: break;
           case 27:
             { yybegin(YYINITIAL);
             }
           // fall through
-          case 56: break;
+          case 58: break;
           case 28:
             { return new Symbol(LexicalUnit.LOOP,     yyline, yycolumn, yytext());
             }
           // fall through
-          case 57: break;
+          case 59: break;
           case 29:
             { return new Symbol(LexicalUnit.MAIN,     yyline, yycolumn, yytext());
             }
           // fall through
-          case 58: break;
+          case 60: break;
+          case 30:
+            { return new Symbol(LexicalUnit.TRUE,     yyline, yycolumn, yytext());
+            }
+          // fall through
+          case 61: break;
+          case 31:
+            { return new Symbol(LexicalUnit.FALSE,    yyline, yycolumn, yytext());
+            }
+          // fall through
+          case 62: break;
           default:
             zzScanError(ZZ_NO_MATCH);
         }

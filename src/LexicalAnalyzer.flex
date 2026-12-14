@@ -21,6 +21,8 @@ Number  = [0-9]+
 "If"        { return new Symbol(LexicalUnit.IF,       yyline, yycolumn, yytext()); }
 "LOOP"      { return new Symbol(LexicalUnit.LOOP,     yyline, yycolumn, yytext()); }
 "IN"        { return new Symbol(LexicalUnit.IN,       yyline, yycolumn, yytext()); }
+"TRUE"      { return new Symbol(LexicalUnit.TRUE,     yyline, yycolumn, yytext()); }
+"FALSE"     { return new Symbol(LexicalUnit.FALSE,    yyline, yycolumn, yytext()); }
 
 {VarName}   { return new Symbol(LexicalUnit.VARNAME,  yyline, yycolumn, yytext()); }
 {Number}    { return new Symbol(LexicalUnit.NUMBER,   yyline, yycolumn, yytext()); }

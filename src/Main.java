@@ -40,12 +40,18 @@ public class Main {
          Parser parser = new Parser(reader,scanner);
 
          ParseTree parseTree = parser.parse();
-         List<Integer> rules = parser.getRules();
+            /// PART2 ///
+         // List<Integer> rules = parser.getRules();
 
-         for (int i=0 ; i< rules.size();i++) {
-            System.out.print(rules.get(i) + " ");
-         }
-         System.out.println(); // retour a la ligne
+         // for (int i=0 ; i< rules.size();i++) {
+         //    System.out.print(rules.get(i) + " ");
+         // }
+         // System.out.println(); // retour a la ligne
+
+            /// PART3 ///
+         CodeGenerator gen = new CodeGenerator();
+         System.out.println(gen.generate(parseTree));
+
 
          /// Seulement quand l'option -wt est donnée
       if (u ==2) {

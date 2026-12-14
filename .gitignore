@@ -6,3 +6,15 @@ testing
 test/*.tex
 arbre.tex
 *~
+.idea/
+*.iml
+bin/
+build
+out/
+doc/
+dist/
+*.zip
+*~
+out.ll
+out.bc
+arbre.tex
