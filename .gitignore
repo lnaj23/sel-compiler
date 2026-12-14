@@ -23,3 +23,7 @@ doc/
 *.aux
 *.log
 *.tex
+# Code LLVM genere
+*.ll
+*.bc
+test-out/

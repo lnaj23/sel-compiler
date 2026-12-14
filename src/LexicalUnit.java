@@ -3,59 +3,99 @@
  */
 public enum LexicalUnit{
     /** Main */
-    MAIN,
+    MAIN("Main"),
     /** [VarName] */
-    VARNAME,
+    VARNAME("[VarName]"),
     /** [Number] */
-    NUMBER,
+    NUMBER("[Number]"),
     /** TRUE */
-    TRUE,
+    TRUE(),
     /** FALSE */
-    FALSE,
+    FALSE(),
     /** <code>;</code> */
-    SEMI,
+    SEMI(";"),
     /** <code>:=</code> */
-    ASSIGN,
+    ASSIGN(":="),
     /** <code>(</code> */
-    LPAREN,
+    LPAREN("("),
     /** <code>)</code> */
-    RPAREN,
+    RPAREN(")"),
     /** <code>[</code> */
-    LSQUARE,
+    LSQUARE("["),
     /** <code>]</code> */
-    RSQUARE,
+    RSQUARE("]"),
     /** <code>-</code> */
-    MINUS,
+    MINUS("-"),
     /** <code>+</code> */
-    PLUS,
+    PLUS("+"),
     /** <code>*</code> */
-    TIMES,
+    TIMES("*"),
     /** <code>/</code> */
-    DIVIDE,
+    DIVIDE("/"),
     /** <code>@</code> */
-    AROBASE,
+    AROBASE("@"),
     /** <code>If</code> */
     IF,
     /** <code>{</code> */
-    LBRACK,
+    LBRACK("{"),
     /** <code>}</code> */
-    RBRACK,
+    RBRACK("}"),
     /** <code>!</code> */
-    NEGATION,
-    /** <code>&&</code> */
-    AND,
+    NEGATION("!"),
+    /** <code>&amp;&amp;</code> */
+    AND("&&"),
     /** <code>||</code> */
-    OR,
+    OR("||"),
     /** <code>==</code> */
-    EQUAL,
+    EQUAL("=="),
     /** <code>&lt;=</code> */
-    SMALEQ,
+    SMALEQ("<="),
     /** <code>&lt;</code> */
-    SMALLER,
+    SMALLER("<"),
     /** <code>LOOP</code> */
-    LOOP,
+    LOOP(),
     /** <code>IN</code> */
-    IN,
+    IN(),
+    /** <code>ɛ</code> */
+    EPSILON("ɛ"),
     /** End Of Stream */
-    EOS, // End of stream
+    EOS(); // End of stream
+    
+    private String text;
+    
+    private LexicalUnit() {
+       this.text = this.name();
+    }
+    private LexicalUnit(String text) {
+       this.text = text;
+    }
+    
+    /**
+     * Returns the representation the terminal.
+     * 
+     * @return a String containing the terminal type (word or abstract expression).
+     */
+     @Override
+    public String toString() {
+        return this.text;
+    }
+    
+    
+    /**
+     * Returns the LaTeX code representing the terminal.
+     * 
+     * @return a String containing the LaTeX code for the terminal.
+     */
+    public String toTexString() {
+        if (this == EPSILON) {
+           return "$\\varepsilon$";
+        } else {
+           return "\\texttt{"
+               + this.toString().replaceAll("&", "\\\\&")
+                                .replaceAll("\\{", "\\\\{")
+                                .replaceAll("\\}", "\\\\}")
+                                .replaceAll("_", "\\\\_")
+                                .replaceAll("\\$", "\\\\$") + "}";
+        }
+    }
 }
