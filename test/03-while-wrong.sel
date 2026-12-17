@@ -1,0 +1,5 @@
+Main() {
+  LOOP () {
+    y := y+1;
+  }
+End

@@ -1,0 +1,19 @@
+## Expected output: 14 12 2 6 20 3 4 -3 ##
+Main() {
+  a := 2 + 3 * 4;      $ priority of * over + : 14
+  @a;
+  b := 20 - 5 - 3;     $ left associativity : (20-5)-3 = 12
+  @b;
+  c := 100 / 10 / 5;   $ left associativity : (100/10)/5 = 2
+  @c;
+  d := -2 * -3;        $ unary minus : 6
+  @d;
+  e := (2 + 3) * 4;    $ parentheses : 20
+  @e;
+  f := 7 / 2;          $ integer division : 3
+  @f;
+  g := --5 - 1;        $ double unary minus : 4
+  @g;
+  h := 0 - 7 / 2;      $ -3
+  @h;
+}

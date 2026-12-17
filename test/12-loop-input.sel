@@ -1,0 +1,18 @@
+## Reads n and prints 1 + 2 + ... + n, then n! modulo nothing (small n) ##
+Main() {
+  IN n;
+  i := 1;
+  s := 0;
+  LOOP (i <= n) {
+    s := s + i;
+    i := i + 1;
+  }
+  @s;
+  IN m;
+  f := 1;
+  LOOP (0 < m) {
+    f := f * m;
+    m := m - 1;
+  }
+  @f;
+}

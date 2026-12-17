@@ -4,25 +4,38 @@ import java.util.Set;
 /**
  * Generates LLVM IR code directly from the {@link ParseTree} of a Sel program.
  *
- * There is one method per non-terminal, like in the {@link Parser}: each method reads a node of the
- * parse tree, writes the corresponding LLVM instructions and returns the register (or constant) that
+ * There is one method per non-terminal, like in the {@link Parser}: each method
+ * reads a node of the
+ * parse tree, writes the corresponding LLVM instructions and returns the
+ * register (or constant) that
  * holds the result.
  *
  * <ul>
- *   <li>Each Sel variable is stored in memory: one <code>alloca i32</code> per variable, named
- *       <code>%var_NAME</code>, written at the beginning of <code>@main</code> and initialised to 0.</li>
- *   <li>Arithmetic expressions are computed on <code>i32</code>, conditions on <code>i1</code>.</li>
- *   <li>Temporary registers are named <code>%tN</code> and labels <code>kind_N</code>, with N a counter,
- *       so that every name is unique.</li>
- *   <li>The rules X' (ExprArith', Prod', Cond', And') receive the result of the left part as an argument,
- *       so that the operators are left associative: a - b - c is computed as (a - b) - c.</li>
- *   <li><code>&amp;&amp;</code> and <code>||</code> are lazy (short-circuit evaluation), like in C/Java.</li>
- *   <li>Printing and reading use <code>printf</code> and <code>scanf</code> from the C library.</li>
+ * <li>Each Sel variable is stored in memory: one <code>alloca i32</code> per
+ * variable, named
+ * <code>%var_NAME</code>, written at the beginning of <code>@main</code> and
+ * initialised to 0.</li>
+ * <li>Arithmetic expressions are computed on <code>i32</code>, conditions on
+ * <code>i1</code>.</li>
+ * <li>Temporary registers are named <code>%tN</code> and labels
+ * <code>kind_N</code>, with N a counter,
+ * so that every name is unique.</li>
+ * <li>The rules X' (ExprArith', Prod', Cond', And') receive the result of the
+ * left part as an argument,
+ * so that the operators are left associative: a - b - c is computed as (a - b)
+ * - c.</li>
+ * <li><code>&amp;&amp;</code> and <code>||</code> are lazy (short-circuit
+ * evaluation), like in C/Java.</li>
+ * <li>Printing and reading use <code>printf</code> and <code>scanf</code> from
+ * the C library.</li>
  * </ul>
  */
 public class CodeGenerator {
 
-    /** The alloca/store instructions of the variables, put at the beginning of @main. */
+    /**
+     * The alloca/store instructions of the variables, put at the beginning
+     * of @main.
+     */
     private final StringBuilder allocas = new StringBuilder();
     /** The generated code of the body of @main. */
     private final StringBuilder code = new StringBuilder();
@@ -33,7 +46,8 @@ public class CodeGenerator {
     /** Counter for the labels. */
     private int labelCounter = 0;
     /**
-     * Label of the basic block being written. Needed for the phi instructions of &amp;&amp; and ||, which
+     * Label of the basic block being written. Needed for the phi instructions of
+     * &amp;&amp; and ||, which
      * must know from which block the control comes.
      */
     private String currentBlock = "entry";
@@ -53,24 +67,26 @@ public class CodeGenerator {
         code(tree.child(4));
 
         return "@.fmt_print = private unnamed_addr constant [4 x i8] c\"%d\\0A\\00\"\n"
-             + "@.fmt_read = private unnamed_addr constant [3 x i8] c\"%d\\00\"\n\n"
-             + "declare i32 @printf(ptr, ...)\n"
-             + "declare i32 @scanf(ptr, ...)\n\n"
-             + "define i32 @main() {\n"
-             + "entry:\n"
-             + allocas
-             + code
-             + "  ret i32 0\n"
-             + "}\n";
+                + "@.fmt_read = private unnamed_addr constant [3 x i8] c\"%d\\00\"\n\n"
+                + "declare i32 @printf(ptr, ...)\n"
+                + "declare i32 @scanf(ptr, ...)\n\n"
+                + "define i32 @main() {\n"
+                + "entry:\n"
+                + allocas
+                + code
+                + "  ret i32 0\n"
+                + "}\n";
     }
 
     /* ------------------------------------------------------------------ */
-    /* Helpers                                                             */
+    /* Helpers */
     /* ------------------------------------------------------------------ */
 
     /**
-     * Returns the LLVM pointer to the memory location of a Sel variable. The first time a variable is
-     * seen, its alloca (and its initialisation to 0) is added at the beginning of @main.
+     * Returns the LLVM pointer to the memory location of a Sel variable. The first
+     * time a variable is
+     * seen, its alloca (and its initialisation to 0) is added at the beginning
+     * of @main.
      *
      * @param leaf a [VarName] leaf.
      * @return the LLVM pointer name, e.g. %var_a.
@@ -119,7 +135,7 @@ public class CodeGenerator {
     }
 
     /* ------------------------------------------------------------------ */
-    /* Instructions                                                        */
+    /* Instructions */
     /* ------------------------------------------------------------------ */
 
     /**
@@ -135,7 +151,8 @@ public class CodeGenerator {
     }
 
     /**
-     * &lt;Instruction&gt; -&gt; &lt;Assign&gt; ; | &lt;Loop&gt; | &lt;If&gt; | @ [VarName] ; | IN [VarName] ;
+     * &lt;Instruction&gt; -&gt; &lt;Assign&gt; ; | &lt;Loop&gt; | &lt;If&gt; | @
+     * [VarName] ; | IN [VarName] ;
      *
      * @param t an &lt;Instruction&gt; node.
      */
@@ -201,7 +218,7 @@ public class CodeGenerator {
     }
 
     /* ------------------------------------------------------------------ */
-    /* Arithmetic expressions (result: an i32 register or constant)        */
+    /* Arithmetic expressions (result: an i32 register or constant) */
     /* ------------------------------------------------------------------ */
 
     /**
@@ -211,25 +228,26 @@ public class CodeGenerator {
      * @return the i32 operand holding the value.
      */
     private String exprArith(ParseTree t) {
-        return exprArithPrime(t.child(1), prod(t.child(0)));
+        return exprArithP(t.child(1), term(t.child(0)));
     }
 
     /**
-     * &lt;ExprArith'&gt; -&gt; + &lt;Prod&gt; &lt;ExprArith'&gt; | - &lt;Prod&gt; &lt;ExprArith'&gt; | ε
+     * &lt;ExprArith'&gt; -&gt; + &lt;Prod&gt; &lt;ExprArith'&gt; | - &lt;Prod&gt;
+     * &lt;ExprArith'&gt; | ε
      *
      * @param t    an &lt;ExprArith'&gt; node.
      * @param left the value computed on the left of the operator.
      * @return the i32 operand holding the value.
      */
-    private String exprArithPrime(ParseTree t, String left) {
+    private String exprArithP(ParseTree t, String left) {
         if (isEpsilon(t)) {
             return left;
         }
         String op = t.child(0).is(LexicalUnit.PLUS) ? "add" : "sub";
-        String right = prod(t.child(1));
+        String right = term(t.child(1));
         String result = newTmp();
         emit(result + " = " + op + " i32 " + left + ", " + right);
-        return exprArithPrime(t.child(2), result); // left associativity
+        return exprArithP(t.child(2), result); // left associativity
     }
 
     /**
@@ -238,35 +256,37 @@ public class CodeGenerator {
      * @param t a &lt;Prod&gt; node.
      * @return the i32 operand holding the value.
      */
-    private String prod(ParseTree t) {
-        return prodPrime(t.child(1), atom(t.child(0)));
+    private String term(ParseTree t) {
+        return termP(t.child(1), factor(t.child(0)));
     }
 
     /**
-     * &lt;Prod'&gt; -&gt; * &lt;Atom&gt; &lt;Prod'&gt; | / &lt;Atom&gt; &lt;Prod'&gt; | ε
+     * &lt;Prod'&gt; -&gt; * &lt;Atom&gt; &lt;Prod'&gt; | / &lt;Atom&gt;
+     * &lt;Prod'&gt; | ε
      *
      * @param t    a &lt;Prod'&gt; node.
      * @param left the value computed on the left of the operator.
      * @return the i32 operand holding the value.
      */
-    private String prodPrime(ParseTree t, String left) {
+    private String termP(ParseTree t, String left) {
         if (isEpsilon(t)) {
             return left;
         }
         String op = t.child(0).is(LexicalUnit.TIMES) ? "mul" : "sdiv";
-        String right = atom(t.child(1));
+        String right = factor(t.child(1));
         String result = newTmp();
         emit(result + " = " + op + " i32 " + left + ", " + right);
-        return prodPrime(t.child(2), result); // left associativity
+        return termP(t.child(2), result); // left associativity
     }
 
     /**
-     * &lt;Atom&gt; -&gt; - &lt;Atom&gt; | [Number] | [VarName] | ( &lt;ExprArith&gt; )
+     * &lt;Atom&gt; -&gt; - &lt;Atom&gt; | [Number] | [VarName] | (
+     * &lt;ExprArith&gt; )
      *
      * @param t an &lt;Atom&gt; node.
      * @return the i32 operand holding the value.
      */
-    private String atom(ParseTree t) {
+    private String factor(ParseTree t) {
         ParseTree first = t.child(0);
         if (first.is(LexicalUnit.NUMBER)) {
             return first.getLabel().getValue().toString();
@@ -275,7 +295,7 @@ public class CodeGenerator {
             emit(result + " = load i32, ptr " + var(first));
             return result;
         } else if (first.is(LexicalUnit.MINUS)) {
-            String value = atom(t.child(1));
+            String value = factor(t.child(1));
             String result = newTmp();
             emit(result + " = sub i32 0, " + value);
             return result;
@@ -286,7 +306,7 @@ public class CodeGenerator {
     }
 
     /* ------------------------------------------------------------------ */
-    /* Conditions (result: an i1 register or constant)                     */
+    /* Conditions (result: an i1 register or constant) */
     /* ------------------------------------------------------------------ */
 
     /**
@@ -296,13 +316,14 @@ public class CodeGenerator {
      * @return the i1 operand holding the value.
      */
     private String cond(ParseTree t) {
-        return condPrime(t.child(1), and(t.child(0)));
+        return condP(t.child(1), condAnd(t.child(0)));
     }
 
     /**
      * &lt;Cond'&gt; -&gt; || &lt;And&gt; &lt;Cond'&gt; | ε
      * <p>
      * Lazy: if the left part is true, the right part is not computed.
+     * 
      * <pre>
      *   br i1 left, label %end, label %rhs
      * rhs:
@@ -316,7 +337,7 @@ public class CodeGenerator {
      * @param left the value computed on the left of the operator.
      * @return the i1 operand holding the value.
      */
-    private String condPrime(ParseTree t, String left) {
+    private String condP(ParseTree t, String left) {
         if (isEpsilon(t)) {
             return left;
         }
@@ -324,13 +345,13 @@ public class CodeGenerator {
         String leftBlock = currentBlock;
         emit("br i1 " + left + ", label %or_end_" + n + ", label %or_rhs_" + n);
         label("or_rhs_" + n);
-        String right = and(t.child(1));
+        String right = condAnd(t.child(1));
         String rightBlock = currentBlock;
         emit("br label %or_end_" + n);
         label("or_end_" + n);
         String result = newTmp();
         emit(result + " = phi i1 [ true, %" + leftBlock + " ], [ " + right + ", %" + rightBlock + " ]");
-        return condPrime(t.child(2), result); // left associativity
+        return condP(t.child(2), result); // left associativity
     }
 
     /**
@@ -339,20 +360,21 @@ public class CodeGenerator {
      * @param t an &lt;And&gt; node.
      * @return the i1 operand holding the value.
      */
-    private String and(ParseTree t) {
-        return andPrime(t.child(1), atomCond(t.child(0)));
+    private String condAnd(ParseTree t) {
+        return condAndP(t.child(1), condAtom(t.child(0)));
     }
 
     /**
      * &lt;And'&gt; -&gt; &amp;&amp; &lt;AtomCond&gt; &lt;And'&gt; | ε
      * <p>
-     * Lazy: if the left part is false, the right part is not computed (same scheme as condPrime).
+     * Lazy: if the left part is false, the right part is not computed (same scheme
+     * as condP).
      *
      * @param t    an &lt;And'&gt; node.
      * @param left the value computed on the left of the operator.
      * @return the i1 operand holding the value.
      */
-    private String andPrime(ParseTree t, String left) {
+    private String condAndP(ParseTree t, String left) {
         if (isEpsilon(t)) {
             return left;
         }
@@ -360,22 +382,23 @@ public class CodeGenerator {
         String leftBlock = currentBlock;
         emit("br i1 " + left + ", label %and_rhs_" + n + ", label %and_end_" + n);
         label("and_rhs_" + n);
-        String right = atomCond(t.child(1));
+        String right = condAtom(t.child(1));
         String rightBlock = currentBlock;
         emit("br label %and_end_" + n);
         label("and_end_" + n);
         String result = newTmp();
         emit(result + " = phi i1 [ false, %" + leftBlock + " ], [ " + right + ", %" + rightBlock + " ]");
-        return andPrime(t.child(2), result); // left associativity
+        return condAndP(t.child(2), result); // left associativity
     }
 
     /**
-     * &lt;AtomCond&gt; -&gt; TRUE | FALSE | [ &lt;Cond&gt; ] | ! &lt;AtomCond&gt; | &lt;ExprArith&gt; &lt;Comp&gt; &lt;ExprArith&gt;
+     * &lt;AtomCond&gt; -&gt; TRUE | FALSE | [ &lt;Cond&gt; ] | ! &lt;AtomCond&gt; |
+     * &lt;ExprArith&gt; &lt;Comp&gt; &lt;ExprArith&gt;
      *
      * @param t an &lt;AtomCond&gt; node.
      * @return the i1 operand holding the value.
      */
-    private String atomCond(ParseTree t) {
+    private String condAtom(ParseTree t) {
         ParseTree first = t.child(0);
         if (first.is(LexicalUnit.TRUE)) {
             return "true";
@@ -385,7 +408,7 @@ public class CodeGenerator {
             // [ <Cond> ]
             return cond(t.child(1));
         } else if (first.is(LexicalUnit.NEGATION)) {
-            String value = atomCond(t.child(1));
+            String value = condAtom(t.child(1));
             String result = newTmp();
             emit(result + " = xor i1 " + value + ", true");
             return result;
@@ -395,8 +418,8 @@ public class CodeGenerator {
             String right = exprArith(t.child(2));
             ParseTree comp = t.child(1).child(0);
             String predicate = comp.is(LexicalUnit.EQUAL) ? "eq"
-                             : comp.is(LexicalUnit.SMALEQ) ? "sle"
-                             : "slt";
+                    : comp.is(LexicalUnit.SMALEQ) ? "sle"
+                            : "slt";
             String result = newTmp();
             emit(result + " = icmp " + predicate + " i32 " + left + ", " + right);
             return result;

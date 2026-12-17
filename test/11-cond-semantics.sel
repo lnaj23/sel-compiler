@@ -1,0 +1,18 @@
+## Expected output: 0 2 3 5 6 ##
+Main() {
+  x := 0;
+  If (TRUE || FALSE && FALSE) { @x; }       $ && before || : TRUE, prints 0
+  x := 1;
+  If ([TRUE || FALSE] && FALSE) { @x; }     $ FALSE, prints nothing
+  x := 2;
+  If (! FALSE && ! [1 < 0]) { @x; }         $ TRUE, prints 2
+  x := 3;
+  If (3 <= 3 && 3 == 3 && ! [3 < 3]) { @x; } $ TRUE, prints 3
+  x := 4;
+  z := 0;
+  If (FALSE && 1 / z == 0) { @x; }          $ short-circuit : no division by 0
+  x := 5;
+  If (TRUE || 1 / z == 0) { @x; }           $ short-circuit : prints 5
+  x := 6;
+  If (1 + 1 == 2) { @x; }                   $ prints 6
+}
